@@ -1,0 +1,37 @@
+# CargoTech — Sistema de Gerenciamento Logístico
+
+Sistema web para gerenciamento logístico, desenvolvido como projeto próprio de estudo e portfólio.
+
+**Aplicação online:** https://cargotech.is-great.org/
+
+## O que o sistema faz
+
+- CRUD completo de clientes, entregadores e roteiros
+- Autenticação de usuários e proteção de sessões
+- Formulários dinâmicos com validações
+- Integração com banco de dados relacional MySQL
+- Interface responsiva
+
+## Tecnologias
+
+- PHP
+- MySQL
+- JavaScript
+- HTML5 e CSS3
+- Bootstrap
+
+## Estrutura do projeto
+
+- `DAO/` — acesso a dados
+- `css/` — estilos
+- `js/` — scripts
+- `img/` — imagens
+- `telas/` — telas da aplicação
+- `entregas.sql` — estrutura do banco de dados
+- `index.php` — ponto de entrada
+
+## Autor
+
+Silvio Calixto da Silva — desenvolvedor em transição para TI, concluindo Análise e Desenvolvimento de Sistemas na FATEC.
+LinkedIn: https://www.linkedin.com/in/silviocalixto/
+Portfólio: https://novadev.site.je/

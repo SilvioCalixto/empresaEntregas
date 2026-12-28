@@ -5,75 +5,76 @@ require_once(__DIR__ . '/conexao.php');
 
 use Projeto\DAO\Conexao;
 
+require_once(__DIR__ . '/PreparedStatement.php');
+
 class EncomendaDAO {
+    use PreparedStatement;
 
     private $conn;
 
-    public function __construct() {
-        $conexao = new Conexao();
-        $this->conn = $conexao->conectar();
+    // Aceita uma conexao compartilhada (ex.: transacao cliente + endereco);
+    // sem argumento, abre a propria conexao, como antes.
+    public function __construct($conn = null) {
+        if ($conn) {
+            $this->conn = $conn;
+        } else {
+            $conexao = new Conexao();
+            $this->conn = $conexao->conectar();
+        }
+    }
+
+    public function getConexao() {
+        return $this->conn;
     }
 
     public function listar() {
-        $sql = "
-        SELECT 
-            e.*,
-            c.nome AS cliente,
-            r.regiaoEntrega,
-            r.diaEntrega,
-            ent.nome AS entregador,
-            v.modelo AS veiculo
-        FROM encomenda e
-        LEFT JOIN cliente c ON e.codigoCliente = c.codigo
-        LEFT JOIN roteiroEntrega r ON e.codigoRoteiroEntrega = r.codigo
-        LEFT JOIN entregador ent ON r.codigoEntregador = ent.codigo
-        LEFT JOIN veiculo v ON r.codigoVeiculo = v.codigo
-        ";
-
-        $result = mysqli_query($this->conn, $sql);
-
-        if(!$result){
-            die("Erro: " . mysqli_error($this->conn));
-        }
-
-        return $result;
+        return $this->consultar("
+            SELECT
+                e.*,
+                c.nome AS cliente,
+                r.regiaoEntrega,
+                r.diaEntrega,
+                ent.nome AS entregador,
+                v.modelo AS veiculo
+            FROM encomenda e
+            LEFT JOIN cliente c ON e.codigoCliente = c.codigo
+            LEFT JOIN roteiroEntrega r ON e.codigoRoteiroEntrega = r.codigo
+            LEFT JOIN entregador ent ON r.codigoEntregador = ent.codigo
+            LEFT JOIN veiculo v ON r.codigoVeiculo = v.codigo
+        ");
     }
 
     public function inserir($descricao, $peso, $valor, $horario, $situacao, $cliente, $roteiro) {
-        $sql = "
-        INSERT INTO encomenda 
-        (descricao, peso, valorDeclarado, horarioPrevisto, situacao, codigoCliente, codigoRoteiroEntrega)
-        VALUES 
-        ('$descricao', '$peso', '$valor', '$horario', '$situacao', '$cliente', '$roteiro')
-        ";
-
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "INSERT INTO encomenda
+             (descricao, peso, valorDeclarado, horarioPrevisto, situacao, codigoCliente, codigoRoteiroEntrega)
+             VALUES (?, ?, ?, ?, ?, ?, ?)",
+            "sddssii", $descricao, (float) $peso, (float) $valor,
+            $horario, $situacao, (int) $cliente, (int) $roteiro
+        );
     }
 
     public function buscarPorId($id) {
-        $sql = "SELECT * FROM encomenda WHERE codigo = $id";
-        $result = mysqli_query($this->conn, $sql);
-        return mysqli_fetch_assoc($result);
+        return $this->buscarUm(
+            "SELECT * FROM encomenda WHERE codigo = ?", "i", (int) $id
+        );
     }
 
     public function atualizar($id, $descricao, $peso, $valor, $horario, $situacao, $cliente, $roteiro) {
-        $sql = "
-        UPDATE encomenda SET
-        descricao='$descricao',
-        peso='$peso',
-        valorDeclarado='$valor',
-        horarioPrevisto='$horario',
-        situacao='$situacao',
-        codigoCliente='$cliente',
-        codigoRoteiroEntrega='$roteiro'
-        WHERE codigo=$id
-        ";
-
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "UPDATE encomenda SET
+                descricao = ?, peso = ?, valorDeclarado = ?,
+                horarioPrevisto = ?, situacao = ?,
+                codigoCliente = ?, codigoRoteiroEntrega = ?
+             WHERE codigo = ?",
+            "sddssiii", $descricao, (float) $peso, (float) $valor,
+            $horario, $situacao, (int) $cliente, (int) $roteiro, (int) $id
+        );
     }
 
     public function excluir($id) {
-        $sql = "DELETE FROM encomenda WHERE codigo = $id";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "DELETE FROM encomenda WHERE codigo = ?", "i", (int) $id
+        );
     }
 }

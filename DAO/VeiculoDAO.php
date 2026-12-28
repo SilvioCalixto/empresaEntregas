@@ -5,41 +5,57 @@ require_once(__DIR__ . '/conexao.php');
 
 use Projeto\DAO\Conexao;
 
+require_once(__DIR__ . '/PreparedStatement.php');
+
 class VeiculoDAO {
+    use PreparedStatement;
 
     private $conn;
 
-    public function __construct() {
-        $conexao = new Conexao();
-        $this->conn = $conexao->conectar();
+    // Aceita uma conexao compartilhada (ex.: transacao cliente + endereco);
+    // sem argumento, abre a propria conexao, como antes.
+    public function __construct($conn = null) {
+        if ($conn) {
+            $this->conn = $conn;
+        } else {
+            $conexao = new Conexao();
+            $this->conn = $conexao->conectar();
+        }
+    }
+
+    public function getConexao() {
+        return $this->conn;
     }
 
     public function listar() {
-        $sql = "SELECT * FROM veiculo";
-        return mysqli_query($this->conn, $sql);
+        return $this->consultar("SELECT * FROM veiculo");
     }
 
     public function buscarPorId($id) {
-        $sql = "SELECT * FROM veiculo WHERE codigo = $id";
-        $result = mysqli_query($this->conn, $sql);
-        return mysqli_fetch_assoc($result);
+        return $this->buscarUm(
+            "SELECT * FROM veiculo WHERE codigo = ?", "i", (int) $id
+        );
     }
 
     public function inserir($tipo, $modelo, $ano, $cor, $placa) {
-        $sql = "INSERT INTO veiculo (tipo, modelo, ano, cor, placa)
-                VALUES ('$tipo', '$modelo', '$ano', '$cor', '$placa')";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "INSERT INTO veiculo (tipo, modelo, ano, cor, placa)
+             VALUES (?, ?, ?, ?, ?)",
+            "sssss", $tipo, $modelo, $ano, $cor, $placa
+        );
     }
 
     public function atualizar($id, $tipo, $modelo, $ano, $cor, $placa) {
-        $sql = "UPDATE veiculo 
-                SET tipo='$tipo', modelo='$modelo', ano='$ano', cor='$cor', placa='$placa'
-                WHERE codigo=$id";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "UPDATE veiculo SET tipo = ?, modelo = ?, ano = ?, cor = ?, placa = ?
+             WHERE codigo = ?",
+            "sssssi", $tipo, $modelo, $ano, $cor, $placa, (int) $id
+        );
     }
 
     public function excluir($id) {
-        $sql = "DELETE FROM veiculo WHERE codigo = $id";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "DELETE FROM veiculo WHERE codigo = ?", "i", (int) $id
+        );
     }
 }

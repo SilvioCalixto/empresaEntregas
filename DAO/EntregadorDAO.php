@@ -5,41 +5,55 @@ require_once(__DIR__ . '/conexao.php');
 
 use Projeto\DAO\Conexao;
 
+require_once(__DIR__ . '/PreparedStatement.php');
+
 class EntregadorDAO {
+    use PreparedStatement;
 
     private $conn;
 
-    public function __construct() {
-        $conexao = new Conexao();
-        $this->conn = $conexao->conectar();
+    // Aceita uma conexao compartilhada (ex.: transacao cliente + endereco);
+    // sem argumento, abre a propria conexao, como antes.
+    public function __construct($conn = null) {
+        if ($conn) {
+            $this->conn = $conn;
+        } else {
+            $conexao = new Conexao();
+            $this->conn = $conexao->conectar();
+        }
+    }
+
+    public function getConexao() {
+        return $this->conn;
     }
 
     public function listar() {
-        $sql = "SELECT * FROM entregador";
-        return mysqli_query($this->conn, $sql);
+        return $this->consultar("SELECT * FROM entregador");
     }
 
     public function buscarPorId($id) {
-        $sql = "SELECT * FROM entregador WHERE codigo = $id";
-        $result = mysqli_query($this->conn, $sql);
-        return mysqli_fetch_assoc($result);
+        return $this->buscarUm(
+            "SELECT * FROM entregador WHERE codigo = ?", "i", (int) $id
+        );
     }
 
     public function inserir($nome, $cpf, $cnh) {
-        $sql = "INSERT INTO entregador (nome, cpf, cnh)
-                VALUES ('$nome', '$cpf', '$cnh')";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "INSERT INTO entregador (nome, cpf, cnh) VALUES (?, ?, ?)",
+            "sss", $nome, $cpf, $cnh
+        );
     }
 
     public function atualizar($id, $nome, $cpf, $cnh) {
-        $sql = "UPDATE entregador 
-                SET nome='$nome', cpf='$cpf', cnh='$cnh'
-                WHERE codigo=$id";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "UPDATE entregador SET nome = ?, cpf = ?, cnh = ? WHERE codigo = ?",
+            "sssi", $nome, $cpf, $cnh, (int) $id
+        );
     }
 
     public function excluir($id) {
-        $sql = "DELETE FROM entregador WHERE codigo = $id";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "DELETE FROM entregador WHERE codigo = ?", "i", (int) $id
+        );
     }
 }

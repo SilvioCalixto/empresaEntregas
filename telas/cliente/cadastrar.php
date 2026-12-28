@@ -1,35 +1,23 @@
 <?php
-require_once('../../DAO/conexao.php');
 require_once('../../DAO/ClienteDAO.php');
+require_once('../../DAO/EnderecoDAO.php');
 
-use Projeto\DAO\Conexao;
 use Projeto\DAO\ClienteDAO;
-
-$conexao = new Conexao();
-$conn = $conexao->conectar();
+use Projeto\DAO\EnderecoDAO;
 
 $clienteDAO = new ClienteDAO();
+$enderecoDAO = new EnderecoDAO($clienteDAO->getConexao());
 
 if($_POST){
 
-    // 🔹 1. inserir endereço
-    $sqlEndereco = "
-        INSERT INTO endereco (logradouro, numero, bairro, estado, cep)
-        VALUES (
-            '{$_POST['logradouro']}',
-            '{$_POST['numero']}',
-            '{$_POST['bairro']}',
-            '{$_POST['estado']}',
-            '{$_POST['cep']}'
-        )
-    ";
+    $codigoEndereco = $enderecoDAO->inserir(
+        $_POST['logradouro'],
+        $_POST['numero'],
+        $_POST['bairro'],
+        $_POST['estado'],
+        $_POST['cep']
+    );
 
-    mysqli_query($conn, $sqlEndereco);
-
-    // 🔹 2. pegar ID do endereço
-    $codigoEndereco = mysqli_insert_id($conn);
-
-    // 🔹 3. inserir cliente com FK
     $clienteDAO->inserir(
         $_POST['nome'],
         $_POST['cnpj'],

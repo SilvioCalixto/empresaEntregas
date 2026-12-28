@@ -1,70 +1,77 @@
 <?php
 namespace Projeto\DAO;
-require_once('conexao.php');
+
+require_once(__DIR__ . '/conexao.php');
+
 use Projeto\DAO\Conexao;
 
+require_once(__DIR__ . '/PreparedStatement.php');
+
 class ClienteDAO {
+    use PreparedStatement;
 
     private $conn;
 
-    public function __construct() {
-        $conexao = new Conexao();
-        $this->conn = $conexao->conectar();
+    // Aceita uma conexao compartilhada (ex.: transacao cliente + endereco);
+    // sem argumento, abre a propria conexao, como antes.
+    public function __construct($conn = null) {
+        if ($conn) {
+            $this->conn = $conn;
+        } else {
+            $conexao = new Conexao();
+            $this->conn = $conexao->conectar();
+        }
     }
 
-    // 🔹 LISTAR NORMAL
+    public function getConexao() {
+        return $this->conn;
+    }
+
     public function listar() {
-        $sql = "SELECT * FROM cliente";
-        return mysqli_query($this->conn, $sql);
+        return $this->consultar("SELECT * FROM cliente");
     }
 
-    // 🔥 LISTAR COM ENDEREÇO (NOVO MÉTODO)
     public function listarComEndereco() {
-        $sql = "
-        SELECT cliente.*, endereco.logradouro, endereco.numero, endereco.bairro
-        FROM cliente
-        LEFT JOIN endereco 
-        ON cliente.codigoEndereco = endereco.codigo
-        ";
-
-        return mysqli_query($this->conn, $sql);
+        return $this->consultar("
+            SELECT cliente.*, endereco.logradouro, endereco.numero, endereco.bairro
+            FROM cliente
+            LEFT JOIN endereco
+            ON cliente.codigoEndereco = endereco.codigo
+        ");
     }
 
-    // 🔹 BUSCAR POR ID
     public function buscarPorId($id) {
-    $sql = "SELECT * FROM cliente WHERE codigo = $id";
-    $result = mysqli_query($this->conn, $sql);
+        return $this->buscarUm(
+            "SELECT * FROM cliente WHERE codigo = ?", "i", (int) $id
+        );
+    }
 
-    return mysqli_fetch_assoc($result);
-}
-
-    // 🔹 INSERIR
     public function inserir($nome, $cnpj, $telefone, $codigoEndereco) {
-        $sql = "INSERT INTO cliente (nome, cnpj, telefone, codigoEndereco) 
-                VALUES ('$nome', '$cnpj', '$telefone', '$codigoEndereco')";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "INSERT INTO cliente (nome, cnpj, telefone, codigoEndereco)
+             VALUES (?, ?, ?, ?)",
+            "sssi", $nome, $cnpj, $telefone, (int) $codigoEndereco
+        );
     }
 
-    // 🔹 ATUALIZAR
     public function atualizar($id, $nome, $telefone) {
-        $sql = "UPDATE cliente 
-                SET nome='$nome', telefone='$telefone' 
-                WHERE codigo=$id";
-        return mysqli_query($this->conn, $sql);
+        return $this->executar(
+            "UPDATE cliente SET nome = ?, telefone = ? WHERE codigo = ?",
+            "ssi", $nome, $telefone, (int) $id
+        );
     }
 
-    // 🔹 EXCLUIR
     public function excluir($id) {
-
-    $verifica = "SELECT * FROM encomenda WHERE codigoCliente = $id";
-    $result = mysqli_query($this->conn, $verifica);
-
-    if(mysqli_num_rows($result) > 0){
-        echo "Não pode excluir: cliente possui encomendas!";
-        return;
+        $id = (int) $id;
+        $result = $this->consultar(
+            "SELECT codigo FROM encomenda WHERE codigoCliente = ? LIMIT 1",
+            "i", $id
+        );
+        if ($result && mysqli_num_rows($result) > 0) {
+            return false;
+        }
+        return $this->executar(
+            "DELETE FROM cliente WHERE codigo = ?", "i", $id
+        );
     }
-
-    $sql = "DELETE FROM cliente WHERE codigo = $id";
-    mysqli_query($this->conn, $sql);
-}
 }

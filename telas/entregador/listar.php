@@ -9,7 +9,8 @@ $dao = new EntregadorDAO();
 // excluir
 if($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'excluir'){
     csrf_verify();
-    $dao->excluir($_POST['id']);
+    $resultado = $dao->excluir($_POST['id']);
+    flash_set($resultado['ok'] ? 'sucesso' : 'erro', $resultado['mensagem']);
     header("Location: listar.php");
     exit;
 }

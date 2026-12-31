@@ -51,9 +51,19 @@ class EntregadorDAO {
         );
     }
 
+    // Retorna ['ok' => bool, 'mensagem' => string] para a tela exibir.
+    // Regra: com vínculo, bloqueia e avisa em vez de falhar em silencio.
     public function excluir($id) {
-        return $this->executar(
-            "DELETE FROM entregador WHERE codigo = ?", "i", (int) $id
+        $id = (int) $id;
+        if ($this->temVinculo("SELECT codigo FROM roteiroEntrega WHERE codigoEntregador = ? LIMIT 1", $id)) {
+            return ['ok' => false, 'mensagem' => 'Entregador não excluído: existem roteiros vinculados a ele.'];
+        }
+        $ok = $this->excluirRegistro(
+            "DELETE FROM entregador WHERE codigo = ?", $id
         );
+        return $ok
+            ? ['ok' => true, 'mensagem' => 'Entregador excluído com sucesso!']
+            : ['ok' => false, 'mensagem' =>
+                'Não foi possível excluir. Registro não encontrado ou erro no banco.'];
     }
 }

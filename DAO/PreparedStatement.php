@@ -41,6 +41,29 @@ trait PreparedStatement {
         return mysqli_stmt_get_result($stmt);
     }
 
+    // Existe registro vinculado? (regra de exclusão: bloquear com aviso)
+    private function temVinculo($sql, $id) {
+        $result = $this->consultar($sql, "i", (int) $id);
+        return $result && mysqli_num_rows($result) > 0;
+    }
+
+    // DELETE conferindo linhas afetadas: true só se apagou de verdade.
+    private function excluirRegistro($sql, $id) {
+        $stmt = mysqli_prepare($this->conn, $sql);
+        if (!$stmt) {
+            error_log('Erro ao preparar exclusão: ' . mysqli_error($this->conn));
+            return false;
+        }
+        $id = (int) $id;
+        mysqli_stmt_bind_param($stmt, "i", $id);
+        $ok = mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) > 0;
+        if (!$ok) {
+            error_log('Exclusao sem efeito: ' . mysqli_stmt_error($stmt));
+        }
+        mysqli_stmt_close($stmt);
+        return $ok;
+    }
+
     // SELECT de um registro: retorna array associativo ou null.
     private function buscarUm($sql, $tipos, ...$valores) {
         $result = $this->consultar($sql, $tipos, ...$valores);

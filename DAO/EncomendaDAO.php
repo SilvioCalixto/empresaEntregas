@@ -72,9 +72,14 @@ class EncomendaDAO {
         );
     }
 
+    // Retorna ['ok' => bool, 'mensagem' => string] para a tela exibir.
     public function excluir($id) {
-        return $this->executar(
-            "DELETE FROM encomenda WHERE codigo = ?", "i", (int) $id
+        $ok = $this->excluirRegistro(
+            "DELETE FROM encomenda WHERE codigo = ?", (int) $id
         );
+        return $ok
+            ? ['ok' => true, 'mensagem' => 'Encomenda excluida com sucesso!']
+            : ['ok' => false, 'mensagem' =>
+                'Não foi possível excluir. Registro não encontrado ou erro no banco.'];
     }
 }

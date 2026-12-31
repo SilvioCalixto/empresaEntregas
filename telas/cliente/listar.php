@@ -8,7 +8,8 @@ $clienteDAO = new ClienteDAO();
 // EXCLUIR
 if($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'excluir'){
     csrf_verify();
-    $clienteDAO->excluir($_POST['id']);
+    $resultado = $clienteDAO->excluir($_POST['id']);
+    flash_set($resultado['ok'] ? 'sucesso' : 'erro', $resultado['mensagem']);
     header("Location: listar.php");
     exit;
 }

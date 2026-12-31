@@ -24,13 +24,29 @@ if($_POST){
         $erros[] = 'Informe o estado pela sigla, com 2 letras (ex.: SP).';
     }
     if (!$erros) {
-        $codigoEndereco = $enderecoDAO->inserir(
-            campo('logradouro'), campo('numero'), campo('bairro'),
-            strtoupper(campo('estado')), campo('cep')
-        );
-        $ok = $codigoEndereco && $clienteDAO->inserir(
-            campo('nome'), campo('cnpj'), campo('telefone'), $codigoEndereco
-        );
+        // Endereco + cliente numa transação (mesma conexao nos dois DAOs):
+        // se o cliente falhar, o endereço não fica órfão no banco.
+        $conn = $clienteDAO->getConexao();
+        $ok = false;
+        try {
+            mysqli_begin_transaction($conn);
+            $codigoEndereco = $enderecoDAO->inserir(
+                campo('logradouro'), campo('numero'), campo('bairro'),
+                strtoupper(campo('estado')), campo('cep')
+            );
+            $ok = $codigoEndereco && $clienteDAO->inserir(
+                campo('nome'), campo('cnpj'), campo('telefone'), $codigoEndereco
+            );
+            if ($ok) {
+                mysqli_commit($conn);
+            } else {
+                mysqli_rollback($conn);
+            }
+        } catch (mysqli_sql_exception $e) {
+            mysqli_rollback($conn);
+            error_log('Erro ao cadastrar cliente: ' . $e->getMessage());
+            $ok = false;
+        }
         if ($ok) {
             flash_set('sucesso', 'Cliente cadastrado com sucesso!');
             header("Location: listar.php");

@@ -61,17 +61,47 @@ class ClienteDAO {
         );
     }
 
+    // Retorna ['ok' => bool, 'mensagem' => string] para a tela exibir.
+    // Regra: cliente com encomenda nao exclui; sem encomenda, exclui o
+    // cliente e o endereço dele (se nenhum outro cliente usar o mesmo),
+    // tudo numa transação para nao sobrar endereço órfão.
     public function excluir($id) {
         $id = (int) $id;
-        $result = $this->consultar(
-            "SELECT codigo FROM encomenda WHERE codigoCliente = ? LIMIT 1",
-            "i", $id
-        );
-        if ($result && mysqli_num_rows($result) > 0) {
-            return false;
+        if ($this->temVinculo(
+            "SELECT codigo FROM encomenda WHERE codigoCliente = ? LIMIT 1", $id
+        )) {
+            return ['ok' => false, 'mensagem' =>
+                'Cliente não excluído: existem encomendas vinculadas a ele.'];
         }
-        return $this->executar(
-            "DELETE FROM cliente WHERE codigo = ?", "i", $id
-        );
+        $cliente = $this->buscarPorId($id);
+        if (!$cliente) {
+            return ['ok' => false, 'mensagem' => 'Cliente não encontrado.'];
+        }
+        try {
+            mysqli_begin_transaction($this->conn);
+            if (!$this->excluirRegistro(
+                "DELETE FROM cliente WHERE codigo = ?", $id
+            )) {
+                mysqli_rollback($this->conn);
+                return ['ok' => false, 'mensagem' =>
+                    'Não foi possível excluir o cliente. Tente novamente.'];
+            }
+            $codigoEndereco = (int) ($cliente['codigoEndereco'] ?? 0);
+            if ($codigoEndereco && !$this->temVinculo(
+                "SELECT codigo FROM cliente WHERE codigoEndereco = ? LIMIT 1",
+                $codigoEndereco
+            )) {
+                $this->excluirRegistro(
+                    "DELETE FROM endereco WHERE codigo = ?", $codigoEndereco
+                );
+            }
+            mysqli_commit($this->conn);
+        } catch (\mysqli_sql_exception $e) {
+            mysqli_rollback($this->conn);
+            error_log('Erro ao excluir cliente: ' . $e->getMessage());
+            return ['ok' => false, 'mensagem' =>
+                'Não foi possível excluir o cliente. Tente novamente.'];
+        }
+        return ['ok' => true, 'mensagem' => 'Cliente excluído com sucesso!'];
     }
 }

@@ -60,9 +60,19 @@ class RoteiroEntregaDAO {
         );
     }
 
+    // Retorna ['ok' => bool, 'mensagem' => string] para a tela exibir.
+    // Regra: com vínculo, bloqueia e avisa em vez de falhar em silencio.
     public function excluir($id) {
-        return $this->executar(
-            "DELETE FROM roteiroEntrega WHERE codigo = ?", "i", (int) $id
+        $id = (int) $id;
+        if ($this->temVinculo("SELECT codigo FROM encomenda WHERE codigoRoteiroEntrega = ? LIMIT 1", $id)) {
+            return ['ok' => false, 'mensagem' => 'Roteiro não excluído: existem encomendas vinculadas a ele.'];
+        }
+        $ok = $this->excluirRegistro(
+            "DELETE FROM roteiroEntrega WHERE codigo = ?", $id
         );
+        return $ok
+            ? ['ok' => true, 'mensagem' => 'Roteiro excluído com sucesso!']
+            : ['ok' => false, 'mensagem' =>
+                'Não foi possível excluir. Registro não encontrado ou erro no banco.'];
     }
 }

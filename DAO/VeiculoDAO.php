@@ -53,9 +53,19 @@ class VeiculoDAO {
         );
     }
 
+    // Retorna ['ok' => bool, 'mensagem' => string] para a tela exibir.
+    // Regra: com vínculo, bloqueia e avisa em vez de falhar em silencio.
     public function excluir($id) {
-        return $this->executar(
-            "DELETE FROM veiculo WHERE codigo = ?", "i", (int) $id
+        $id = (int) $id;
+        if ($this->temVinculo("SELECT codigo FROM roteiroEntrega WHERE codigoVeiculo = ? LIMIT 1", $id)) {
+            return ['ok' => false, 'mensagem' => 'Veiculo não excluído: existem roteiros vinculados a ele.'];
+        }
+        $ok = $this->excluirRegistro(
+            "DELETE FROM veiculo WHERE codigo = ?", $id
         );
+        return $ok
+            ? ['ok' => true, 'mensagem' => 'Veiculo excluído com sucesso!']
+            : ['ok' => false, 'mensagem' =>
+                'Não foi possível excluir. Registro não encontrado ou erro no banco.'];
     }
 }

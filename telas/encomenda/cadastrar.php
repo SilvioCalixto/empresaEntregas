@@ -19,8 +19,11 @@ if($_POST){
     if (!$erros && (!is_numeric(str_replace(',', '.', campo('peso'))) || (float) str_replace(',', '.', campo('peso')) <= 0)) {
         $erros[] = 'Informe um peso válido, maior que zero.';
     }
-    if (!$erros && campo('valor') !== '' && !is_numeric(str_replace(',', '.', campo('valor')))) {
-        $erros[] = 'Informe um valor válido.';
+    if (!$erros && campo('valor') !== '' && (!is_numeric(str_replace(',', '.', campo('valor'))) || (float) str_replace(',', '.', campo('valor')) < 0)) {
+        $erros[] = 'Informe um valor válido, maior ou igual a zero.';
+    }
+    if (!$erros && !in_array(campo('situacao'), ['Pendente', 'Em trânsito', 'Entregue'], true)) {
+        $erros[] = 'Selecione uma situação válida.';
     }
     if (!$erros) {
         $ok = $dao->inserir(
@@ -174,15 +177,22 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
                     <label class="form-label" for="form3Example3">Peso: </label>
                 </div>
   
-                <!-- Password input -->
+                <div data-mdb-input-init class="form-outline mb-4">
+                  <input type="number" step="0.01" min="0" id="valor" class="form-control" name="valor"/>
+                  <label class="form-label" for="valor">Valor declarado (R$): </label>
+                </div>
+
                 <div data-mdb-input-init class="form-outline mb-4">
                   <input type="time" id="form3Example4" class="form-control" name="horario"/>
                   <label class="form-label" for="form3Example4">Horário: </label>
                 </div>
 
-                <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="situacao"/>
-                  <label class="form-label" for="form3Example4">Situação: </label>
+                <div class="form-outline mb-4">
+                  <select class="form-select" name="situacao" required>
+                    <option value="Pendente" selected>Pendente</option>
+                    <option value="Em trânsito">Em trânsito</option>
+                    <option value="Entregue">Entregue</option>
+                  </select>
                 </div>
 
 

@@ -38,10 +38,10 @@ create table entregador (
 create table encomenda (
 	codigo int not null primary key auto_increment,
     descricao varchar(200),
-    peso decimal(3,2),
-    valorDeclarado decimal(5,2),
+    peso decimal(8,2),
+    valorDeclarado decimal(10,2),
     horarioPrevisto time,
-    situacao varchar(10),
+    situacao varchar(20),
     codigoCliente int,
     codigoRoteiroEntrega int
 ) engine = InnoDB;

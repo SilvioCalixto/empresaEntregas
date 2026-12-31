@@ -21,8 +21,11 @@ if($_POST){
     if (!$erros && (!is_numeric(str_replace(',', '.', campo('peso'))) || (float) str_replace(',', '.', campo('peso')) <= 0)) {
         $erros[] = 'Informe um peso válido, maior que zero.';
     }
-    if (!$erros && campo('valor') !== '' && !is_numeric(str_replace(',', '.', campo('valor')))) {
-        $erros[] = 'Informe um valor válido.';
+    if (!$erros && campo('valor') !== '' && (!is_numeric(str_replace(',', '.', campo('valor'))) || (float) str_replace(',', '.', campo('valor')) < 0)) {
+        $erros[] = 'Informe um valor válido, maior ou igual a zero.';
+    }
+    if (!$erros && !in_array(campo('situacao'), ['Pendente', 'Em trânsito', 'Entregue'], true)) {
+        $erros[] = 'Selecione uma situação válida.';
     }
     if (!$erros) {
         $ok = $dao->atualizar(
@@ -177,16 +180,19 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="number" id="form3Example4" class="form-control" step="0.01" name="valor" value="<?= e($encomenda['valorDeclarado'] ?? '') ?>"/>
+                  <input type="number" id="form3Example4" class="form-control" step="0.01" name="valor" min="0" value="<?= e($encomenda['valorDeclarado'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Valor: </label>
                 </div>
                 <div data-mdb-input-init class="form-outline mb-4">
                   <input type="time" id="form3Example4" class="form-control" step="0.01" name="horario" value="<?= e($encomenda['horarioPrevisto'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Horário: </label>
                 </div>
-                <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" step="0.01" name="situacao" value="<?= e($encomenda['situacao'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Situação: </label>
+                <div class="form-outline mb-4">
+                  <select class="form-select" name="situacao" required>
+                    <?php foreach (['Pendente', 'Em trânsito', 'Entregue'] as $situacaoOpcao) { ?>
+                      <option value="<?= e($situacaoOpcao) ?>" <?= (($encomenda['situacao'] ?? '') === $situacaoOpcao) ? 'selected' : '' ?>><?= e($situacaoOpcao) ?></option>
+                    <?php } ?>
+                  </select>
                 </div>
                 <!-- CLIENTE -->
 <div class="form-outline mb-4">

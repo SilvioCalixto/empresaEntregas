@@ -1,19 +1,20 @@
 # CargoTech — Sistema de Gerenciamento Logístico
 
-Sistema web para gerenciamento logístico, desenvolvido como projeto próprio de estudo e portfólio em PHP puro e MySQL.
+Sistema web para gerenciamento logístico, desenvolvido como projeto próprio de estudo e portfólio.
 
 **Aplicação online:** https://cargotech.is-great.org/
 
 ## O que o sistema faz
 
-- CRUD completo de clientes, encomendas, entregadores, veículos e roteiros
-- Autenticação de usuários, com todas as telas internas protegidas e logout que destrói a sessão
-- Formulários com validações e interface responsiva
-- Acesso a dados com prepared statements (mysqli), sem montar SQL com entrada do usuário
+- CRUD completo de clientes, entregadores e roteiros
+- Autenticação de usuários e proteção de sessões
+- Formulários dinâmicos com validações
+- Integração com banco de dados relacional MySQL
+- Interface responsiva
 
 ## Tecnologias
 
-- PHP (sem framework)
+- PHP
 - MySQL
 - JavaScript
 - HTML5 e CSS3
@@ -21,28 +22,27 @@ Sistema web para gerenciamento logístico, desenvolvido como projeto próprio de
 
 ## Como rodar localmente
 
-Pré-requisitos: PHP 8+, MySQL e um servidor local como XAMPP, WAMP ou o servidor embutido do PHP.
+1. Suba um servidor PHP com MySQL (ex.: XAMPP) e importe `entregas.sql`.
+2. Copie `config.example.php` para `config.php` e preencha host, usuário,
+   senha e banco. O `config.php` fica fora do Git; em produção, use as
+   variáveis de ambiente `DB_HOST`, `DB_USER`, `DB_PASS` e `DB_NAME`.
+3. Acesse `index.php` pelo navegador.
 
-1. Clone o repositório e coloque a pasta dentro do diretório do servidor (ex.: `htdocs` do XAMPP) ou aponte o servidor para ela.
-2. Crie um banco MySQL e importe o arquivo `entregas.sql` da raiz do projeto — ele cria as tabelas, incluindo a de usuários.
-3. Ajuste as credenciais de conexão no DAO de conexão, em `DAO/`, para o seu MySQL local.
-4. Suba o Apache/PHP e o MySQL, abra `index.php` no navegador e faça login com um usuário cadastrado na tabela de usuários.
+A conexão usa charset `utf8mb4` e, em caso de erro, mostra uma mensagem
+genérica — o detalhe fica apenas no log do servidor.
 
 ## Estrutura do projeto
 
-- `DAO/` — acesso a dados, com prepared statements
-- `includes/` — autenticação e trechos compartilhados
-- `telas/` — telas da aplicação (cadastros, edições, listagens e institucional)
-- `css/`, `js/`, `img/` — estilos, scripts e imagens
+- `DAO/` — acesso a dados
+- `css/` — estilos
+- `js/` — scripts
+- `img/` — imagens
+- `telas/` — telas da aplicação
 - `entregas.sql` — estrutura do banco de dados
-- `index.php` — login e ponto de entrada
-
-## Estado do projeto
-
-Projeto de portfólio em evolução. As etapas recentes foram de segurança: prepared statements em todos os DAOs, autenticação em todas as telas internas, regeneração de ID de sessão no login e cookies de sessão protegidos. A validação dessas etapas foi estática, sobre o código; testes automatizados ainda não fazem parte do projeto.
+- `index.php` — ponto de entrada
 
 ## Autor
 
-Silvio Calixto da Silva — desenvolvedor em transição para TI, na reta final de Análise e Desenvolvimento de Sistemas na FATEC.
+Silvio Calixto da Silva — desenvolvedor em transição para TI, concluindo Análise e Desenvolvimento de Sistemas na FATEC.
 LinkedIn: https://www.linkedin.com/in/silviocalixto/
 Portfólio: https://novadev.site.je/

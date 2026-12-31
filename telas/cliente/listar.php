@@ -6,9 +6,10 @@ use Projeto\DAO\ClienteDAO;
 $clienteDAO = new ClienteDAO();
 
 // EXCLUIR
-if(isset($_GET['acao']) && $_GET['acao'] == 'excluir'){
-    $id = $_GET['id'];
-    $clienteDAO->excluir($id);
+if($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'excluir'){
+    csrf_verify();
+    $clienteDAO->excluir($_POST['id']);
+    header("Location: listar.php");
     exit;
 }
 
@@ -143,11 +144,12 @@ $result = $clienteDAO->listarComEndereco();
                 ✏️
               </a>
 
-              <a href="?acao=excluir&id=<?= e($dados['codigo']) ?>" 
-                 class="btn btn-danger btn-sm"
-                 onclick="return confirm('Tem certeza que deseja excluir?')">
-                🗑️
-              </a>
+              <form method="POST" style="display:inline" onsubmit="return confirm('Tem certeza que deseja excluir?')">
+                <?= csrf_field() ?>
+                <input type="hidden" name="acao" value="excluir">
+                <input type="hidden" name="id" value="<?= e($dados['codigo']) ?>">
+                <button type="submit" class="btn btn-danger btn-sm">🗑️</button>
+              </form>
             </td>
           </tr>
           <?php } ?>

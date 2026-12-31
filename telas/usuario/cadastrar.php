@@ -1,4 +1,7 @@
 <?php
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_start();
+require_once(__DIR__ . '/../../includes/helpers.php');
 require_once('../../DAO/UsuarioDAO.php');
 
 use Projeto\DAO\UsuarioDAO;
@@ -6,6 +9,7 @@ use Projeto\DAO\UsuarioDAO;
 $dao = new UsuarioDAO();
 
 if($_POST){
+    csrf_verify();
     $dao->cadastrar(
         $_POST['nome'],
         $_POST['email'],
@@ -104,6 +108,7 @@ if($_POST){
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
               <form method="POST">
+              <?= csrf_field() ?>
                 <!-- 2 column grid layout with text inputs for the first and last names -->
                 <div class="row">
                 <h4 class="mb-5 text-left"><strong>Cadastrar Usuário:</strong></h4>

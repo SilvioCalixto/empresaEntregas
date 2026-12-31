@@ -14,3 +14,5 @@ if (empty($_SESSION['usuario_id']) && empty($_SESSION['usuario'])) {
     header("Location: ../../index.php");
     exit;
 }
+
+csrf_token();

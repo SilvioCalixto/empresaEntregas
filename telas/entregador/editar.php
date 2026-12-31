@@ -9,6 +9,7 @@ $dao = new EntregadorDAO();
 $id = $_GET['id'];
 
 if($_POST){
+    csrf_verify();
     $dao->atualizar(
         $id,
         $_POST['nome'],
@@ -135,6 +136,7 @@ $entregador = $dao->buscarPorId($id);
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
               <form method="POST">
+              <?= csrf_field() ?>
                 <!-- 2 column grid layout with text inputs for the first and last names -->
                 <div class="row">
                 <h4 class="mb-5 text-left"><strong>Editar Entregador</strong></h4>

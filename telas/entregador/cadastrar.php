@@ -7,6 +7,7 @@ use Projeto\DAO\EntregadorDAO;
 $dao = new EntregadorDAO();
 
 if($_POST){
+    csrf_verify();
     $dao->inserir(
         $_POST['nome'],
         $_POST['cpf'],
@@ -132,6 +133,7 @@ if($_POST){
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
               <form method="POST">
+              <?= csrf_field() ?>
                 <!-- 2 column grid layout with text inputs for the first and last names -->
                 <div class="row">
                 <h4 class="mb-5 text-left"><strong>Dados do Entregador:</strong></h4>

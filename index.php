@@ -5,6 +5,7 @@ session_set_cookie_params([
 ]);
 session_start();
 
+require_once(__DIR__ . '/includes/helpers.php');
 require_once('DAO/UsuarioDAO.php');
 
 use Projeto\DAO\UsuarioDAO;
@@ -12,6 +13,7 @@ use Projeto\DAO\UsuarioDAO;
 $dao = new UsuarioDAO();
 
 if($_POST){
+  csrf_verify();
 
   // valida termos
   if(!isset($_POST['termos'])){
@@ -26,6 +28,7 @@ if($_POST){
 
   if($usuario){
       session_regenerate_id(true);
+      $_SESSION['csrf'] = bin2hex(random_bytes(32)); // rotaciona o token após o login
       $_SESSION['usuario_id'] = $usuario['codigo'] ?? null;
       $_SESSION['usuario'] = $usuario['nome'];
 
@@ -130,6 +133,7 @@ if($_POST){
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
               <form method="POST">
+              <?= csrf_field() ?>
                 <!-- 2 column grid layout with text inputs for the first and last names -->
                 <div class="row">
                 <h4 class="mb-5 text-left"><strong>Tem uma conta?</strong></h4>

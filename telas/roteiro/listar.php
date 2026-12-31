@@ -6,8 +6,9 @@ use Projeto\DAO\RoteiroEntregaDAO;
 
 $dao = new RoteiroEntregaDAO();
 
-if(isset($_GET['acao']) && $_GET['acao'] == 'excluir'){
-    $dao->excluir($_GET['id']);
+if($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'excluir'){
+    csrf_verify();
+    $dao->excluir($_POST['id']);
     header("Location: listar.php");
     exit;
 }
@@ -139,11 +140,12 @@ $result = $dao->listar();
               <a href="editar.php?id=<?= e($r['codigo']) ?>" class="btn btn-warning btn-sm">
                 ✏️
               </a>
-              <a href="?acao=excluir&id=<?= e($r['codigo']) ?>" 
-                 class="btn btn-danger btn-sm"
-                 onclick="return confirm('Tem certeza que deseja excluir?')">
-                🗑️
-              </a>
+              <form method="POST" style="display:inline" onsubmit="return confirm('Tem certeza que deseja excluir?')">
+                <?= csrf_field() ?>
+                <input type="hidden" name="acao" value="excluir">
+                <input type="hidden" name="id" value="<?= e($r['codigo']) ?>">
+                <button type="submit" class="btn btn-danger btn-sm">🗑️</button>
+              </form>
             </td>
           </tr>
           <?php } ?>

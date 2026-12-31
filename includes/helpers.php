@@ -1,6 +1,6 @@
 <?php
 // Escapa um valor para impressão segura em HTML (anti XSS).
-// Uso: <td><?= e($dados['nome']) ?></td>
+// Uso: imprimir com echo e($dados['nome']) dentro da célula.
 function e($v) {
     return htmlspecialchars($v ?? '', ENT_QUOTES, 'UTF-8');
 }

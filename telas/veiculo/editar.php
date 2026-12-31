@@ -8,19 +8,28 @@ $dao = new VeiculoDAO();
 
 $id = $_GET['id'];
 
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->atualizar(
-        $id,
-        $_POST['tipo'],
-        $_POST['modelo'],
-        $_POST['ano'],
-        $_POST['cor'],
-        $_POST['placa']
-    );
-
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios([
+        'tipo' => 'Tipo', 'modelo' => 'Modelo', 'ano' => 'Ano',
+        'cor' => 'Cor', 'placa' => 'Placa',
+    ]);
+    if (!$erros && !preg_match('/^[A-Za-z]{3}-?\d[A-Za-z0-9]\d{2}$/', campo('placa'))) {
+        $erros[] = 'Informe uma placa válida (ex.: ABC-1234 ou ABC1D23).';
+    }
+    if (!$erros) {
+        $ok = $dao->atualizar(
+            $id, campo('tipo'), campo('modelo'), campo('ano'),
+            campo('cor'), strtoupper(campo('placa'))
+        );
+        if ($ok) {
+            flash_set('sucesso', 'Veículo atualizado com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível salvar o veículo. Tente novamente.';
+    }
 }
 
 $veiculo = $dao->buscarPorId($id);
@@ -110,6 +119,8 @@ $veiculo = $dao->buscarPorId($id);
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
 
 <section class="background-radial-gradient overflow-hidden">
     <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">

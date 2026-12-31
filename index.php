@@ -104,6 +104,7 @@ if($_POST){
         </nav>
         <!-- Navbar -->
       </header>
+<?= flash_render() ?>
 
   <!-- Section: Design Block -->
 <section class="background-radial-gradient overflow-hidden">

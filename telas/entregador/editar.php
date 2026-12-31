@@ -8,17 +8,21 @@ $dao = new EntregadorDAO();
 
 $id = $_GET['id'];
 
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->atualizar(
-        $id,
-        $_POST['nome'],
-        $_POST['cpf'],
-        $_POST['cnh']
-    );
-
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios(['nome' => 'Nome', 'cpf' => 'CPF', 'cnh' => 'CNH']);
+    if (!$erros && strlen(preg_replace('/\D/', '', campo('cpf'))) !== 11) {
+        $erros[] = 'Informe um CPF válido, com 11 dígitos.';
+    }
+    if (!$erros) {
+        if ($dao->atualizar($id, campo('nome'), campo('cpf'), campo('cnh'))) {
+            flash_set('sucesso', 'Entregador atualizado com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível salvar o entregador. Tente novamente.';
+    }
 }
 
 $entregador = $dao->buscarPorId($id);
@@ -108,6 +112,8 @@ $entregador = $dao->buscarPorId($id);
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
 
 <section class="background-radial-gradient overflow-hidden">
     <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">

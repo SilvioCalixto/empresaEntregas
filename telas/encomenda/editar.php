@@ -11,21 +11,34 @@ $conn = (new Conexao())->conectar();
 
 $id = $_GET['id'];
 
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->atualizar(
-        $id,
-        $_POST['descricao'],
-        $_POST['peso'],
-        $_POST['valor'],
-        $_POST['horario'],
-        $_POST['situacao'],
-        $_POST['cliente'],
-        $_POST['roteiro']
-    );
-
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios([
+        'descricao' => 'Descrição', 'peso' => 'Peso', 'horario' => 'Horário',
+        'situacao' => 'Situação', 'cliente' => 'Cliente', 'roteiro' => 'Roteiro',
+    ]);
+    if (!$erros && (!is_numeric(str_replace(',', '.', campo('peso'))) || (float) str_replace(',', '.', campo('peso')) <= 0)) {
+        $erros[] = 'Informe um peso válido, maior que zero.';
+    }
+    if (!$erros && campo('valor') !== '' && !is_numeric(str_replace(',', '.', campo('valor')))) {
+        $erros[] = 'Informe um valor válido.';
+    }
+    if (!$erros) {
+        $ok = $dao->atualizar(
+            $id, campo('descricao'),
+            str_replace(',', '.', campo('peso')),
+            campo('valor') === '' ? 0 : str_replace(',', '.', campo('valor')),
+            campo('horario'), campo('situacao'),
+            (int) campo('cliente'), (int) campo('roteiro')
+        );
+        if ($ok) {
+            flash_set('sucesso', 'Encomenda atualizada com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível salvar a encomenda. Tente novamente.';
+    }
 }
 
 $encomenda = $dao->buscarPorId($id);
@@ -118,6 +131,8 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
 
 <section class="background-radial-gradient overflow-hidden">
     <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">

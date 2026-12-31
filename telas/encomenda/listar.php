@@ -100,6 +100,7 @@ $result = $dao->listar();
         </nav>
         <!-- Navbar -->
       </header>
+<?= flash_render() ?>
 
 <h1>Encomendas</h1>
 

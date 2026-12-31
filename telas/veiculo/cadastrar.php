@@ -6,19 +6,28 @@ use Projeto\DAO\VeiculoDAO;
 
 $dao = new VeiculoDAO();
 
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->inserir(
-        $_POST['tipo'],
-        $_POST['modelo'],
-        $_POST['ano'],
-        $_POST['cor'],
-        $_POST['placa']
-    );
-
-    echo "Veículo cadastrado!";
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios([
+        'tipo' => 'Tipo', 'modelo' => 'Modelo', 'ano' => 'Ano',
+        'cor' => 'Cor', 'placa' => 'Placa',
+    ]);
+    if (!$erros && !preg_match('/^[A-Za-z]{3}-?\d[A-Za-z0-9]\d{2}$/', campo('placa'))) {
+        $erros[] = 'Informe uma placa válida (ex.: ABC-1234 ou ABC1D23).';
+    }
+    if (!$erros) {
+        $ok = $dao->inserir(
+            campo('tipo'), campo('modelo'), campo('ano'),
+            campo('cor'), strtoupper(campo('placa'))
+        );
+        if ($ok) {
+            flash_set('sucesso', 'Veículo cadastrado com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível salvar o veículo. Tente novamente.';
+    }
 }
 ?>
 <!doctype html>
@@ -106,6 +115,8 @@ if($_POST){
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
   
 </form>
 <section class="background-radial-gradient overflow-hidden">

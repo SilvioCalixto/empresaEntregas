@@ -11,19 +11,25 @@ $conn = (new Conexao())->conectar();
 
 $id = $_GET['id'];
 
-// 🔥 ATUALIZAR
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->atualizar(
-        $id,
-        $_POST['regiao'],
-        $_POST['dia'],
-        $_POST['entregador'],
-        $_POST['veiculo']
-    );
-
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios([
+        'regiao' => 'Região', 'dia' => 'Dia',
+        'entregador' => 'Entregador', 'veiculo' => 'Veículo',
+    ]);
+    if (!$erros) {
+        $ok = $dao->atualizar(
+            $id, campo('regiao'), campo('dia'),
+            (int) campo('entregador'), (int) campo('veiculo')
+        );
+        if ($ok) {
+            flash_set('sucesso', 'Roteiro atualizado com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível salvar o roteiro. Tente novamente.';
+    }
 }
 
 // BUSCAR DADOS DO ROTEIRO
@@ -120,6 +126,8 @@ $veiculos = mysqli_query($conn, "SELECT * FROM veiculo");
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
 
 <section class="background-radial-gradient overflow-hidden">
     <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">

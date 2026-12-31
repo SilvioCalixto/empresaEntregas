@@ -9,27 +9,35 @@ use Projeto\DAO\EnderecoDAO;
 $clienteDAO = new ClienteDAO();
 $enderecoDAO = new EnderecoDAO($clienteDAO->getConexao());
 
+$erros = [];
 if($_POST){
     csrf_verify();
-
-    $codigoEndereco = $enderecoDAO->inserir(
-        $_POST['logradouro'],
-        $_POST['numero'],
-        $_POST['bairro'],
-        $_POST['estado'],
-        $_POST['cep']
-    );
-
-    $clienteDAO->inserir(
-        $_POST['nome'],
-        $_POST['cnpj'],
-        $_POST['telefone'],
-        $codigoEndereco
-    );
-
-    echo "Cadastro realizado com sucesso!";
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios([
+        'nome' => 'Nome', 'cnpj' => 'CNPJ', 'telefone' => 'Telefone',
+        'logradouro' => 'Logradouro', 'numero' => 'Número', 'bairro' => 'Bairro',
+        'estado' => 'Estado', 'cep' => 'CEP',
+    ]);
+    if (!$erros && strlen(preg_replace('/\D/', '', campo('cep'))) !== 8) {
+        $erros[] = 'Informe um CEP válido, com 8 dígitos.';
+    }
+    if (!$erros && strlen(campo('estado')) !== 2) {
+        $erros[] = 'Informe o estado pela sigla, com 2 letras (ex.: SP).';
+    }
+    if (!$erros) {
+        $codigoEndereco = $enderecoDAO->inserir(
+            campo('logradouro'), campo('numero'), campo('bairro'),
+            strtoupper(campo('estado')), campo('cep')
+        );
+        $ok = $codigoEndereco && $clienteDAO->inserir(
+            campo('nome'), campo('cnpj'), campo('telefone'), $codigoEndereco
+        );
+        if ($ok) {
+            flash_set('sucesso', 'Cliente cadastrado com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível cadastrar o cliente. Tente novamente.';
+    }
 }
 ?>
 
@@ -121,6 +129,8 @@ if($_POST){
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
       <section class="background-radial-gradient overflow-hidden">
     <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
       <div class="row gx-lg-5 align-items-center mb-5">

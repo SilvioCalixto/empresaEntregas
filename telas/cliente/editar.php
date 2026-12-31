@@ -12,17 +12,18 @@ $conn = $conexao->conectar();
 
 $id = $_GET['id'];
 
-// ATUALIZAR
+$erros = [];
 if($_POST){
     csrf_verify();
-    $clienteDAO->atualizar(
-        $id,
-        $_POST['nome'],
-        $_POST['telefone']
-    );
-
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios(['nome' => 'Nome', 'telefone' => 'Telefone']);
+    if (!$erros) {
+        if ($clienteDAO->atualizar($id, campo('nome'), campo('telefone'))) {
+            flash_set('sucesso', 'Cliente atualizado com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível atualizar o cliente. Tente novamente.';
+    }
 }
 
 // BUSCAR CLIENTE
@@ -117,6 +118,8 @@ $resultEndereco = mysqli_query($conn, $sqlEndereco);
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
       <section class="background-radial-gradient overflow-hidden">
     <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
       <div class="row gx-lg-5 align-items-center mb-5">

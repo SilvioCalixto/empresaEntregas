@@ -9,19 +9,25 @@ use Projeto\DAO\Conexao;
 $dao = new RoteiroEntregaDAO();
 $conn = (new Conexao())->conectar();
 
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->inserir(
-        $_POST['regiao'],
-        $_POST['dia'],
-        $_POST['entregador'],
-        $_POST['veiculo']
-    );
-
-    echo "Roteiro cadastrado!";
-    header("Location: listar.php");
-    exit;
-
+    $erros = erros_obrigatorios([
+        'regiao' => 'Região', 'dia' => 'Dia',
+        'entregador' => 'Entregador', 'veiculo' => 'Veículo',
+    ]);
+    if (!$erros) {
+        $ok = $dao->inserir(
+            campo('regiao'), campo('dia'),
+            (int) campo('entregador'), (int) campo('veiculo')
+        );
+        if ($ok) {
+            flash_set('sucesso', 'Roteiro cadastrado com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível salvar o roteiro. Tente novamente.';
+    }
 }
 
 // buscar entregadores
@@ -161,6 +167,8 @@ $veiculos = mysqli_query($conn, "SELECT * FROM veiculo");
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
   
 </form>
 <section class="background-radial-gradient overflow-hidden">

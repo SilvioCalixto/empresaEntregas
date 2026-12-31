@@ -8,17 +8,27 @@ use Projeto\DAO\UsuarioDAO;
 
 $dao = new UsuarioDAO();
 
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->cadastrar(
-        $_POST['nome'],
-        $_POST['email'],
-        $_POST['senha']
-    );
-
-    echo "Usuário cadastrado! <a href='../../index.php'>Fazer login</a>";
-    header("Location: ../../index.php");
-    exit;
+    $erros = erros_obrigatorios(['nome' => 'Nome', 'email' => 'E-mail', 'senha' => 'Senha']);
+    if (!$erros && !filter_var(campo('email'), FILTER_VALIDATE_EMAIL)) {
+        $erros[] = 'Informe um e-mail válido.';
+    }
+    if (!$erros && strlen($_POST['senha']) < 8) {
+        $erros[] = 'A senha deve ter pelo menos 8 caracteres.';
+    }
+    if (!$erros && $dao->buscarPorEmail(campo('email'))) {
+        $erros[] = 'Este e-mail já está cadastrado. Faça login ou use outro e-mail.';
+    }
+    if (!$erros) {
+        if ($dao->cadastrar(campo('nome'), campo('email'), $_POST['senha'])) {
+            flash_set('sucesso', 'Usuário cadastrado! Faça login para entrar.');
+            header("Location: ../../index.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível cadastrar. Este e-mail pode já estar em uso.';
+    }
 }
 ?>
     <!doctype html>
@@ -84,6 +94,8 @@ if($_POST){
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
     <section class="background-radial-gradient overflow-hidden">
     <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
       <div class="row gx-lg-5 align-items-center mb-5">

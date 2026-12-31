@@ -9,21 +9,34 @@ use Projeto\DAO\Conexao;
 $dao = new EncomendaDAO();
 $conn = (new Conexao())->conectar();
 
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->inserir(
-        $_POST['descricao'],
-        $_POST['peso'],
-        $_POST['valor'],
-        $_POST['horario'],
-        $_POST['situacao'],
-        $_POST['cliente'],
-        $_POST['roteiro']
-    );
-
-    echo "Encomenda cadastrada!";
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios([
+        'descricao' => 'Descrição', 'peso' => 'Peso', 'horario' => 'Horário',
+        'situacao' => 'Situação', 'cliente' => 'Cliente', 'roteiro' => 'Roteiro',
+    ]);
+    if (!$erros && (!is_numeric(str_replace(',', '.', campo('peso'))) || (float) str_replace(',', '.', campo('peso')) <= 0)) {
+        $erros[] = 'Informe um peso válido, maior que zero.';
+    }
+    if (!$erros && campo('valor') !== '' && !is_numeric(str_replace(',', '.', campo('valor')))) {
+        $erros[] = 'Informe um valor válido.';
+    }
+    if (!$erros) {
+        $ok = $dao->inserir(
+            campo('descricao'),
+            str_replace(',', '.', campo('peso')),
+            campo('valor') === '' ? 0 : str_replace(',', '.', campo('valor')),
+            campo('horario'), campo('situacao'),
+            (int) campo('cliente'), (int) campo('roteiro')
+        );
+        if ($ok) {
+            flash_set('sucesso', 'Encomenda cadastrada com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível salvar a encomenda. Tente novamente.';
+    }
 }
 
 $clientes = mysqli_query($conn, "SELECT * FROM cliente");
@@ -114,6 +127,8 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
   
 </form>
 <section class="background-radial-gradient overflow-hidden">

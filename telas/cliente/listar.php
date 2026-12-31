@@ -101,6 +101,7 @@ $result = $clienteDAO->listarComEndereco();
         </nav>
         <!-- Navbar -->
       </header>
+<?= flash_render() ?>
 <main>
 <section class="background-radial-gradient py-5 form" style="margin-top: 60px;">
 

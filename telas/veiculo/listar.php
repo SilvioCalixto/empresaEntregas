@@ -102,6 +102,7 @@ $result = $dao->listar();
         </nav>
       <!-- Navbar -->
       </header>
+<?= flash_render() ?>
 </table>
 
 <section class="background-radial-gradient py-5 form" style="margin-top: 60px;">

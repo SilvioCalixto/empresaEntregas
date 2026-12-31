@@ -6,17 +6,21 @@ use Projeto\DAO\EntregadorDAO;
 
 $dao = new EntregadorDAO();
 
+$erros = [];
 if($_POST){
     csrf_verify();
-    $dao->inserir(
-        $_POST['nome'],
-        $_POST['cpf'],
-        $_POST['cnh']
-    );
-
-    echo "Cadastrado com sucesso!";
-    header("Location: listar.php");
-    exit;
+    $erros = erros_obrigatorios(['nome' => 'Nome', 'cpf' => 'CPF', 'cnh' => 'CNH']);
+    if (!$erros && strlen(preg_replace('/\D/', '', campo('cpf'))) !== 11) {
+        $erros[] = 'Informe um CPF válido, com 11 dígitos.';
+    }
+    if (!$erros) {
+        if ($dao->inserir(campo('nome'), campo('cpf'), campo('cnh'))) {
+            flash_set('sucesso', 'Entregador cadastrado com sucesso!');
+            header("Location: listar.php");
+            exit;
+        }
+        $erros[] = 'Não foi possível salvar o entregador. Tente novamente.';
+    }
 }
 ?>
 <!doctype html>
@@ -104,6 +108,8 @@ if($_POST){
         </nav>
         <!-- Navbar -->
       </header>
+<?= render_erros($erros) ?>
+<?= flash_render() ?>
   
 </form>
 <section class="background-radial-gradient overflow-hidden">

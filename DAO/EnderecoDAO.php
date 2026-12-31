@@ -47,6 +47,14 @@ class EnderecoDAO {
         return $ok ? mysqli_insert_id($this->conn) : false;
     }
 
+    public function atualizar($id, $logradouro, $numero, $bairro, $estado, $cep) {
+        return $this->executar(
+            "UPDATE endereco SET logradouro = ?, numero = ?, bairro = ?,
+             estado = ?, cep = ? WHERE codigo = ?",
+            "sisssi", $logradouro, (int) $numero, $bairro, $estado, $cep, (int) $id
+        );
+    }
+
     public function excluir($id) {
         return $this->executar(
             "DELETE FROM endereco WHERE codigo = ?", "i", (int) $id

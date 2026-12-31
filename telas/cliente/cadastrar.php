@@ -86,8 +86,8 @@ require __DIR__ . '/../../includes/navbar.php';
         </div>
   
         <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
-          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
-          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+          <div class="radius-shape-1 position-absolute rounded-circle shadow-5-strong"></div>
+          <div class="radius-shape-2 position-absolute shadow-5-strong"></div>
   
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
@@ -98,25 +98,25 @@ require __DIR__ . '/../../includes/navbar.php';
                 <h4 class="mb-5 text-left"><strong>Dados do Cliente:</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="nome"/>
-                  <label class="form-label" for="form3Example4">Nome: </label>
+                  <input type="text" id="campo-nome" class="form-control" name="nome"/>
+                  <label class="form-label" for="campo-nome">Nome: </label>
                 </div>
 
                 <!-- Email input -->
                 <div data-mdb-input-init class="form-outline mb-4">
                     
-                    <input type="text" id="form3Example3" class="form-control" name="cnpj" maxlength="18"
+                    <input type="text" id="campo-cnpj" class="form-control" name="cnpj" maxlength="18"
                     placeholder="00.000.000/0000-00"
                     pattern="\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}"
                     title="Digite no formato: 00.000.000/0000-00"
                     required/>
-                    <label class="form-label" for="form3Example3">Cnpj: </label>
+                    <label class="form-label" for="campo-cnpj">Cnpj: </label>
                 </div>
   
                 <!-- Password input -->
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="telefone"/>
-                  <label class="form-label" for="form3Example4">Telefone: </label>
+                  <input type="text" id="campo-telefone" class="form-control" name="telefone"/>
+                  <label class="form-label" for="campo-telefone">Telefone: </label>
                 </div>
 
                 <hr>  
@@ -124,32 +124,32 @@ require __DIR__ . '/../../includes/navbar.php';
                 <h4 class="mb-5 text-left"><strong>Endereço:</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="logradouro"/>
-                  <label class="form-label" for="form3Example4">Logradouro: </label>
+                  <input type="text" id="campo-logradouro" class="form-control" name="logradouro"/>
+                  <label class="form-label" for="campo-logradouro">Logradouro: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="number" id="form3Example4" class="form-control" name="numero"/>
-                  <label class="form-label" for="form3Example4">Número: </label>
+                  <input type="number" id="campo-numero" class="form-control" name="numero"/>
+                  <label class="form-label" for="campo-numero">Número: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="bairro"/>
-                  <label class="form-label" for="form3Example4">Bairro: </label>
+                  <input type="text" id="campo-bairro" class="form-control" name="bairro"/>
+                  <label class="form-label" for="campo-bairro">Bairro: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="estado"/>
-                  <label class="form-label" for="form3Example4">Estado: </label>
+                  <input type="text" id="campo-estado" class="form-control" name="estado"/>
+                  <label class="form-label" for="campo-estado">Estado: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="cep"
+                  <input type="text" id="campo-cep" class="form-control" name="cep"
                   placeholder="00000-000"
                   pattern="\d{5}-\d{3}"
                   title="Digite no formato: 00000-000"
                   required/>
-                  <label class="form-label" for="form3Example4">Cep: </label>
+                  <label class="form-label" for="campo-cep">Cep: </label>
                 </div>
   
                 <!-- Submit button -->

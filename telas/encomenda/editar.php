@@ -79,8 +79,8 @@ require __DIR__ . '/../../includes/navbar.php';
         </div>
   
         <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
-          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
-          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+          <div class="radius-shape-1 position-absolute rounded-circle shadow-5-strong"></div>
+          <div class="radius-shape-2 position-absolute shadow-5-strong"></div>
   
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
@@ -91,26 +91,26 @@ require __DIR__ . '/../../includes/navbar.php';
                 <h4 class="mb-5 text-left"><strong>Editar Encomenda</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="descricao" value="<?= e($encomenda['descricao'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Descrição: </label>
+                  <input type="text" id="campo-descricao" class="form-control" name="descricao" value="<?= e($encomenda['descricao'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-descricao">Descrição: </label>
                 </div>
   
                 <!-- Password input -->
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="number" id="form3Example4" class="form-control" step="0.01" name="peso" value="<?= e($encomenda['peso'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Peso: </label>
+                  <input type="number" id="campo-peso" class="form-control" step="0.01" name="peso" value="<?= e($encomenda['peso'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-peso">Peso: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="number" id="form3Example4" class="form-control" step="0.01" name="valor" min="0" value="<?= e($encomenda['valorDeclarado'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Valor: </label>
+                  <input type="number" id="campo-valor" class="form-control" step="0.01" name="valor" min="0" value="<?= e($encomenda['valorDeclarado'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-valor">Valor: </label>
                 </div>
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="time" id="form3Example4" class="form-control" step="0.01" name="horario" value="<?= e($encomenda['horarioPrevisto'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Horário: </label>
+                  <input type="time" id="campo-horario" class="form-control" step="0.01" name="horario" value="<?= e($encomenda['horarioPrevisto'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-horario">Horário: </label>
                 </div>
                 <div class="form-outline mb-4">
-                  <select class="form-select" name="situacao" required>
+                  <select class="form-select" id="campo-situacao" name="situacao" required>
                     <?php foreach (['Pendente', 'Em trânsito', 'Entregue'] as $situacaoOpcao) { ?>
                       <option value="<?= e($situacaoOpcao) ?>" <?= (($encomenda['situacao'] ?? '') === $situacaoOpcao) ? 'selected' : '' ?>><?= e($situacaoOpcao) ?></option>
                     <?php } ?>
@@ -118,7 +118,7 @@ require __DIR__ . '/../../includes/navbar.php';
                 </div>
                 <!-- CLIENTE -->
 <div class="form-outline mb-4">
-  <select class="form-select" name="cliente" required>
+  <select class="form-select" id="campo-cliente" name="cliente" required>
     
     <option disabled>Selecione um cliente</option>
 
@@ -136,7 +136,7 @@ require __DIR__ . '/../../includes/navbar.php';
 
 <!-- ROTEIRO -->
 <div class="form-outline mb-4">
-  <select class="form-select" name="roteiro" required>
+  <select class="form-select" id="campo-roteiro" name="roteiro" required>
     
     <option disabled>Selecione um roteiro</option>
 

@@ -57,8 +57,8 @@ require __DIR__ . '/../../includes/navbar.php';
         </div>
   
         <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
-          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
-          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+          <div class="radius-shape-1 position-absolute rounded-circle shadow-5-strong"></div>
+          <div class="radius-shape-2 position-absolute shadow-5-strong"></div>
   
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
@@ -69,21 +69,21 @@ require __DIR__ . '/../../includes/navbar.php';
                 <h4 class="mb-5 text-left"><strong>Cadastrar Usuário:</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="nome"/>
-                  <label class="form-label" for="form3Example4">Nome: </label>
+                  <input type="text" id="campo-nome" class="form-control" name="nome"/>
+                  <label class="form-label" for="campo-nome">Nome: </label>
                 </div>
 
                 <!-- Email input -->
                 <div data-mdb-input-init class="form-outline mb-4">
                     
-                    <input type="email" id="form3Example3" class="form-control" name="email"/>
-                    <label class="form-label" for="form3Example3">E-mail: </label>
+                    <input type="email" id="campo-email" class="form-control" name="email"/>
+                    <label class="form-label" for="campo-email">E-mail: </label>
                 </div>
   
                 <!-- Password input -->
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="password" id="form3Example4" class="form-control" name="senha"/>
-                  <label class="form-label" for="form3Example4">Senha: </label>
+                  <input type="password" id="campo-senha" class="form-control" name="senha"/>
+                  <label class="form-label" for="campo-senha">Senha: </label>
                 </div>
   
                 <!-- Submit button -->

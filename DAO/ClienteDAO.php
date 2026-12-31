@@ -54,10 +54,11 @@ class ClienteDAO {
         );
     }
 
-    public function atualizar($id, $nome, $telefone) {
+    public function atualizar($id, $nome, $cnpj, $telefone, $codigoEndereco) {
         return $this->executar(
-            "UPDATE cliente SET nome = ?, telefone = ? WHERE codigo = ?",
-            "ssi", $nome, $telefone, (int) $id
+            "UPDATE cliente SET nome = ?, cnpj = ?, telefone = ?,
+             codigoEndereco = ? WHERE codigo = ?",
+            "sssii", $nome, $cnpj, $telefone, (int) $codigoEndereco, (int) $id
         );
     }
 

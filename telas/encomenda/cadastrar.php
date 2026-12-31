@@ -76,8 +76,8 @@ require __DIR__ . '/../../includes/navbar.php';
         </div>
   
         <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
-          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
-          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+          <div class="radius-shape-1 position-absolute rounded-circle shadow-5-strong"></div>
+          <div class="radius-shape-2 position-absolute shadow-5-strong"></div>
   
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
@@ -88,15 +88,15 @@ require __DIR__ . '/../../includes/navbar.php';
                 <h4 class="mb-5 text-left"><strong>Especificações da Encomenda:</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="descricao"/>
-                  <label class="form-label" for="form3Example4">Descrição: </label>
+                  <input type="text" id="campo-descricao" class="form-control" name="descricao"/>
+                  <label class="form-label" for="campo-descricao">Descrição: </label>
                 </div>
 
                 <!-- Email input -->
                 <div data-mdb-input-init class="form-outline mb-4">
                     
-                    <input type="number" step="0.01" id="form3Example3" class="form-control" name="peso"/>
-                    <label class="form-label" for="form3Example3">Peso: </label>
+                    <input type="number" step="0.01" id="campo-peso" class="form-control" name="peso"/>
+                    <label class="form-label" for="campo-peso">Peso: </label>
                 </div>
   
                 <div data-mdb-input-init class="form-outline mb-4">
@@ -105,12 +105,12 @@ require __DIR__ . '/../../includes/navbar.php';
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="time" id="form3Example4" class="form-control" name="horario"/>
-                  <label class="form-label" for="form3Example4">Horário: </label>
+                  <input type="time" id="campo-horario" class="form-control" name="horario"/>
+                  <label class="form-label" for="campo-horario">Horário: </label>
                 </div>
 
                 <div class="form-outline mb-4">
-                  <select class="form-select" name="situacao" required>
+                  <select class="form-select" id="campo-situacao" name="situacao" required>
                     <option value="Pendente" selected>Pendente</option>
                     <option value="Em trânsito">Em trânsito</option>
                     <option value="Entregue">Entregue</option>
@@ -120,7 +120,7 @@ require __DIR__ . '/../../includes/navbar.php';
 
                 <!-- CLIENTE -->
 <div class="form-outline mb-4">
-  <select class="form-select" name="cliente" required>
+  <select class="form-select" id="campo-cliente" name="cliente" required>
     
     <option selected disabled>Selecione um cliente</option>
 
@@ -135,7 +135,7 @@ require __DIR__ . '/../../includes/navbar.php';
 
 <!-- ROTEIRO -->
 <div class="form-outline mb-4">
-  <select class="form-select" name="roteiro" required>
+  <select class="form-select" id="campo-roteiro" name="roteiro" required>
     
     <option selected disabled>Selecione um roteiro</option>
 

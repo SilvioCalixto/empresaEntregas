@@ -40,23 +40,23 @@ require __DIR__ . '/../../includes/navbar.php';
         </div>
   
         <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
-          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
-          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+          <div class="radius-shape-1 position-absolute rounded-circle shadow-5-strong"></div>
+          <div class="radius-shape-2 position-absolute shadow-5-strong"></div>
 
           <div class="row">
             <div id="carouselExampleInterval" class="carousel slide" data-mdb-ride="carousel" data-mdb-carousel-init>
               <div class="carousel-inner">
                 <div class="carousel-item active" data-mdb-interval="2000">
-                  <img src="../../img/1.png" class="d-block w-100" alt="homem segurando uma caixa de papelão"/>
+                  <img loading="lazy" src="../../img/1.png" class="d-block w-100" alt="homem segurando uma caixa de papelão"/>
                 </div>
                 <div class="carousel-item" data-mdb-interval="2000">
-                  <img src="../../img/3.png" class="d-block w-100" alt="Homens com caixas de papelão"/>
+                  <img loading="lazy" src="../../img/3.png" class="d-block w-100" alt="Homens com caixas de papelão"/>
                 </div>
                 <div class="carousel-item">
-                  <img src="../../img/4.png" class="d-block w-100" alt="Caixas de papelão"/>
+                  <img loading="lazy" src="../../img/4.png" class="d-block w-100" alt="Caixas de papelão"/>
                 </div>
                 <div class="carousel-item">
-                  <img src="../../img/6.png" class="d-block w-100" alt="homem com caneta anotando as informações das caixas de papelão"/>
+                  <img loading="lazy" src="../../img/6.png" class="d-block w-100" alt="homem com caneta anotando as informações das caixas de papelão"/>
                 </div>
               </div>
               <button class="carousel-control-prev" data-mdb-target="#carouselExampleInterval" type="button" data-mdb-slide="prev">

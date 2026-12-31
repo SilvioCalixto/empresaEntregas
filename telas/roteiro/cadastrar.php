@@ -67,8 +67,8 @@ require __DIR__ . '/../../includes/navbar.php';
         </div>
   
         <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
-          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
-          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+          <div class="radius-shape-1 position-absolute rounded-circle shadow-5-strong"></div>
+          <div class="radius-shape-2 position-absolute shadow-5-strong"></div>
   
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
@@ -81,18 +81,18 @@ require __DIR__ . '/../../includes/navbar.php';
                 <!-- Email input -->
                 <div data-mdb-input-init class="form-outline mb-4">
                     
-                    <input type="text" id="form3Example3" class="form-control" name="regiao"/>
-                    <label class="form-label" for="form3Example3">Região: </label>
+                    <input type="text" id="campo-regiao" class="form-control" name="regiao"/>
+                    <label class="form-label" for="campo-regiao">Região: </label>
                 </div>
   
                 <!-- Password input -->
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="dia"/>
-                  <label class="form-label" for="form3Example4">Dia: </label>
+                  <input type="text" id="campo-dia" class="form-control" name="dia"/>
+                  <label class="form-label" for="campo-dia">Dia: </label>
                 </div>
 
                 <div class="form-outline mb-4">
-  <select class="form-select" name="entregador" required>
+  <select class="form-select" id="campo-entregador" name="entregador" required>
     
     <option selected disabled>Selecione um entregador</option>
 
@@ -106,7 +106,7 @@ require __DIR__ . '/../../includes/navbar.php';
 </div>
 
 <div class="form-outline mb-4">
-  <select class="form-select" name="veiculo" required>
+  <select class="form-select" id="campo-veiculo" name="veiculo" required>
     
     <option selected disabled>Selecione um veículo</option>
 

@@ -64,8 +64,8 @@ require __DIR__ . '/../../includes/navbar.php';
         </div>
   
         <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
-          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
-          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+          <div class="radius-shape-1 position-absolute rounded-circle shadow-5-strong"></div>
+          <div class="radius-shape-2 position-absolute shadow-5-strong"></div>
   
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
@@ -76,28 +76,28 @@ require __DIR__ . '/../../includes/navbar.php';
                 <h4 class="mb-5 text-left"><strong>Editar Veículo</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="tipo" value="<?= e($veiculo['tipo'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Tipo: </label>
+                  <input type="text" id="campo-tipo" class="form-control" name="tipo" value="<?= e($veiculo['tipo'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-tipo">Tipo: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="modelo" value="<?= e($veiculo['modelo'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Modelo: </label>
+                  <input type="text" id="campo-modelo" class="form-control" name="modelo" value="<?= e($veiculo['modelo'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-modelo">Modelo: </label>
                 </div>
                 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="ano" value="<?= e($veiculo['ano'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Ano: </label>
+                  <input type="text" id="campo-ano" class="form-control" name="ano" value="<?= e($veiculo['ano'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-ano">Ano: </label>
                 </div>  
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="color" id="form3Example4" class="form-control" name="cor" value="<?= e($veiculo['cor'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Cor: </label>
+                  <input type="color" id="campo-cor" class="form-control" name="cor" value="<?= e($veiculo['cor'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-cor">Cor: </label>
                 </div>  
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="placa" value="<?= e($veiculo['placa'] ?? '') ?>" pattern="[A-Z]{3}[0-9][A-Z0-9][0-9]{2}" title="Formato válido: ABC1D23 ou ABC1234" style="text-transform: uppercase;/>
-                  <label class="form-label" for="form3Example4">Placa: </label>
+                  <input type="text" id="campo-placa" class="form-control" name="placa" value="<?= e($veiculo['placa'] ?? '') ?>" pattern="[A-Z]{3}[0-9][A-Z0-9][0-9]{2}" title="Formato válido: ABC1D23 ou ABC1234" style="text-transform: uppercase;/>
+                  <label class="form-label" for="campo-placa">Placa: </label>
                 </div>  
 
                 <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block-mb-4">Salvar</button>

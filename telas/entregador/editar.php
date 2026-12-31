@@ -58,8 +58,8 @@ require __DIR__ . '/../../includes/navbar.php';
         </div>
   
         <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
-          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
-          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+          <div class="radius-shape-1 position-absolute rounded-circle shadow-5-strong"></div>
+          <div class="radius-shape-2 position-absolute shadow-5-strong"></div>
   
           <div class="card bg-glass">
             <div class="card-body px-4 py-5 px-md-5">
@@ -70,26 +70,26 @@ require __DIR__ . '/../../includes/navbar.php';
                 <h4 class="mb-5 text-left"><strong>Editar Entregador</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="nome" value="<?= e($entregador['nome'] ?? '') ?>"/>
-                  <label class="form-label" for="form3Example4">Nome: </label>
+                  <input type="text" id="campo-nome" class="form-control" name="nome" value="<?= e($entregador['nome'] ?? '') ?>"/>
+                  <label class="form-label" for="campo-nome">Nome: </label>
                 </div>
   
                 <!-- Password input -->
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="cpf" value="<?= e($entregador['cpf'] ?? '') ?>" placeholder="000.000.000-00"
+                  <input type="text" id="campo-cpf" class="form-control" name="cpf" value="<?= e($entregador['cpf'] ?? '') ?>" placeholder="000.000.000-00"
                   pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
                   title="Digite no formato: 000.000.000-00"
                   required/>
-                  <label class="form-label" for="form3Example4">Cpf: </label>
+                  <label class="form-label" for="campo-cpf">Cpf: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="cnh" value="<?= e($entregador['cnh'] ?? '') ?>" placeholder="Somente números (11 dígitos)"
+                  <input type="text" id="campo-cnh" class="form-control" name="cnh" value="<?= e($entregador['cnh'] ?? '') ?>" placeholder="Somente números (11 dígitos)"
                   inputmode="numeric"
                   pattern="\d{11}"
                   title="Digite apenas 11 números"
                   required/>
-                  <label class="form-label" for="form3Example4">Cnh: </label>
+                  <label class="form-label" for="campo-cnh">Cnh: </label>
                 </div>
                 
                 <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block-mb-4">Salvar</button>

@@ -65,13 +65,6 @@ require __DIR__ . '/../../includes/navbar.php';
 
         <div class="card-footer px-4 border-0">
 
-          <img
-            id="chip"
-            class="mb-4"
-            src="https://ascensus-youtube-projects.mdbgo.io/img/chip.png"
-            alt="chip"
-          />
-
           <h6 class="mb-4">4981 5678 9012 3456</h6>
 
           <p class="mb-1">John Dorian</p>

@@ -8,4 +8,7 @@ return [
     'usuario' => 'seu_usuario',
     'senha'   => 'sua_senha',
     'banco'   => 'entregas',
+    // E-mail que recebe o formulário de contato (ou use a variável
+    // de ambiente CONTACT_EMAIL). Vazio = contato desativado.
+    'contato_email' => '',
 ];

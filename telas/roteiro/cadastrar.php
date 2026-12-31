@@ -211,8 +211,8 @@ $veiculos = mysqli_query($conn, "SELECT * FROM veiculo");
     <option selected disabled>Selecione um entregador</option>
 
     <?php while($e = mysqli_fetch_assoc($entregadores)){ ?>
-      <option value="<?= $e['codigo'] ?>">
-        <?= $e['nome'] ?>
+      <option value="<?= e($e['codigo']) ?>">
+        <?= e($e['nome']) ?>
       </option>
     <?php } ?>
 
@@ -225,8 +225,8 @@ $veiculos = mysqli_query($conn, "SELECT * FROM veiculo");
     <option selected disabled>Selecione um veículo</option>
 
     <?php while($v = mysqli_fetch_assoc($veiculos)){ ?>
-      <option value="<?= $v['codigo'] ?>">
-        <?= $v['modelo'] ?>
+      <option value="<?= e($v['codigo']) ?>">
+        <?= e($v['modelo']) ?>
       </option>
     <?php } ?>
 

@@ -141,27 +141,27 @@ $veiculo = $dao->buscarPorId($id);
                 <h4 class="mb-5 text-left"><strong>Editar Veículo</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="tipo" value="<?= $veiculo['tipo'] ?? '' ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="tipo" value="<?= e($veiculo['tipo'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Tipo: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="modelo" value="<?= $veiculo['modelo'] ?? '' ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="modelo" value="<?= e($veiculo['modelo'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Modelo: </label>
                 </div>
                 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="ano" value="<?= $veiculo['ano'] ?? '' ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="ano" value="<?= e($veiculo['ano'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Ano: </label>
                 </div>  
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="color" id="form3Example4" class="form-control" name="cor" value="<?= $veiculo['cor'] ?? '' ?>"/>
+                  <input type="color" id="form3Example4" class="form-control" name="cor" value="<?= e($veiculo['cor'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Cor: </label>
                 </div>  
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="placa" value="<?= $veiculo['placa'] ?? '' ?>" pattern="[A-Z]{3}[0-9][A-Z0-9][0-9]{2}" title="Formato válido: ABC1D23 ou ABC1234" style="text-transform: uppercase;/>
+                  <input type="text" id="form3Example4" class="form-control" name="placa" value="<?= e($veiculo['placa'] ?? '') ?>" pattern="[A-Z]{3}[0-9][A-Z0-9][0-9]{2}" title="Formato válido: ABC1D23 ou ABC1234" style="text-transform: uppercase;/>
                   <label class="form-label" for="form3Example4">Placa: </label>
                 </div>  
 

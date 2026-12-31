@@ -176,8 +176,8 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
     <option selected disabled>Selecione um cliente</option>
 
     <?php while($c = mysqli_fetch_assoc($clientes)){ ?>
-      <option value="<?= $c['codigo'] ?>">
-        <?= $c['nome'] ?>
+      <option value="<?= e($c['codigo']) ?>">
+        <?= e($c['nome']) ?>
       </option>
     <?php } ?>
 
@@ -191,8 +191,8 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
     <option selected disabled>Selecione um roteiro</option>
 
     <?php while($r = mysqli_fetch_assoc($roteiros)){ ?>
-      <option value="<?= $r['codigo'] ?>">
-        <?= $r['regiaoEntrega'] ?> - <?= $r['diaEntrega'] ?>
+      <option value="<?= e($r['codigo']) ?>">
+        <?= e($r['regiaoEntrega']) ?> - <?= e($r['diaEntrega']) ?>
       </option>
     <?php } ?>
 

@@ -147,13 +147,13 @@ $resultEndereco = mysqli_query($conn, $sqlEndereco);
                 <h4 class="mb-5 text-left"><strong>Editar Cliente</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="nome" value="<?= $cliente['nome'] ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="nome" value="<?= e($cliente['nome']) ?>"/>
                   <label class="form-label" for="form3Example4">Nome: </label>
                 </div>
   
                 <!-- Password input -->
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="telefone" value="<?= $cliente['telefone'] ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="telefone" value="<?= e($cliente['telefone']) ?>"/>
                   <label class="form-label" for="form3Example4">Telefone: </label>
     </div>
 
@@ -162,10 +162,10 @@ $resultEndereco = mysqli_query($conn, $sqlEndereco);
 
                   <?php while($end = mysqli_fetch_assoc($resultEndereco)){ ?>
 
-                  <option value="<?= $end['codigo'] ?>"
+                  <option value="<?= e($end['codigo']) ?>"
                   <?= ($end['codigo'] == $cliente['codigoEndereco']) ? 'selected' : '' ?>>
 
-                  <?= $end['logradouro'] ?>, <?= $end['numero'] ?> - <?= $end['bairro'] ?>
+                  <?= e($end['logradouro']) ?>, <?= e($end['numero']) ?> - <?= e($end['bairro']) ?>
 
                   </option>
 

@@ -149,26 +149,26 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
                 <h4 class="mb-5 text-left"><strong>Editar Encomenda</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="descricao" value="<?= $encomenda['descricao'] ?? '' ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="descricao" value="<?= e($encomenda['descricao'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Descrição: </label>
                 </div>
   
                 <!-- Password input -->
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="number" id="form3Example4" class="form-control" step="0.01" name="peso" value="<?= $encomenda['peso'] ?? '' ?>"/>
+                  <input type="number" id="form3Example4" class="form-control" step="0.01" name="peso" value="<?= e($encomenda['peso'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Peso: </label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="number" id="form3Example4" class="form-control" step="0.01" name="valor" value="<?= $encomenda['valorDeclarado'] ?? '' ?>"/>
+                  <input type="number" id="form3Example4" class="form-control" step="0.01" name="valor" value="<?= e($encomenda['valorDeclarado'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Valor: </label>
                 </div>
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="time" id="form3Example4" class="form-control" step="0.01" name="horario" value="<?= $encomenda['horarioPrevisto'] ?? '' ?>"/>
+                  <input type="time" id="form3Example4" class="form-control" step="0.01" name="horario" value="<?= e($encomenda['horarioPrevisto'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Horário: </label>
                 </div>
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" step="0.01" name="situacao" value="<?= $encomenda['situacao'] ?? '' ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" step="0.01" name="situacao" value="<?= e($encomenda['situacao'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Situação: </label>
                 </div>
                 <!-- CLIENTE -->
@@ -178,10 +178,10 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
     <option disabled>Selecione um cliente</option>
 
     <?php while($c = mysqli_fetch_assoc($clientes)){ ?>
-      <option value="<?= $c['codigo'] ?>"
+      <option value="<?= e($c['codigo']) ?>"
         <?= ($c['codigo'] == ($encomenda['codigoCliente'] ?? 0)) ? 'selected' : '' ?>>
         
-        <?= $c['nome'] ?>
+        <?= e($c['nome']) ?>
       
       </option>
     <?php } ?>
@@ -196,10 +196,10 @@ $roteiros = mysqli_query($conn, "SELECT * FROM roteiroEntrega");
     <option disabled>Selecione um roteiro</option>
 
     <?php while($r = mysqli_fetch_assoc($roteiros)){ ?>
-      <option value="<?= $r['codigo'] ?>"
+      <option value="<?= e($r['codigo']) ?>"
         <?= ($r['codigo'] == ($encomenda['codigoRoteiroEntrega'] ?? 0)) ? 'selected' : '' ?>>
         
-        <?= $r['regiaoEntrega'] ?> - <?= $r['diaEntrega'] ?>
+        <?= e($r['regiaoEntrega']) ?> - <?= e($r['diaEntrega']) ?>
       
       </option>
     <?php } ?>

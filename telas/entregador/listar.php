@@ -131,16 +131,16 @@ $result = $dao->listar();
 
           <?php while($e = mysqli_fetch_assoc($result)){ ?>
           <tr>
-          <td><?= $e['codigo'] ?></td>
-  <td><?= $e['nome'] ?></td>
-  <td><?= $e['cpf'] ?></td>
-  <td><?= $e['cnh'] ?></td>
+          <td><?= e($e['codigo']) ?></td>
+  <td><?= e($e['nome']) ?></td>
+  <td><?= e($e['cpf']) ?></td>
+  <td><?= e($e['cnh']) ?></td>
 
             <td>
-              <a href="editar.php?id=<?= $e['codigo'] ?>" class="btn btn-warning btn-sm">
+              <a href="editar.php?id=<?= e($e['codigo']) ?>" class="btn btn-warning btn-sm">
                 ✏️
               </a>
-              <a href="?acao=excluir&id=<?= $e['codigo'] ?>" 
+              <a href="?acao=excluir&id=<?= e($e['codigo']) ?>" 
                  class="btn btn-danger btn-sm"
                  onclick="return confirm('Tem certeza que deseja excluir?')">
                 🗑️

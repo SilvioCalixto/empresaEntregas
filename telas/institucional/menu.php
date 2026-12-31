@@ -149,7 +149,7 @@ footer{
                   <a class="nav-link" href="../roteiro/listar.php">Roteiro</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="logout.php">Sair (<?= htmlspecialchars($_SESSION['usuario'] ?? '', ENT_QUOTES, 'UTF-8') ?>)</a>
+                  <a class="nav-link" href="logout.php">Sair (<?= e($_SESSION['usuario'] ?? '') ?>)</a>
                 </li>
               </ul>
             </div>

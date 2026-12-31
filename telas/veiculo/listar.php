@@ -132,17 +132,17 @@ $result = $dao->listar();
 
           <?php while($v = mysqli_fetch_assoc($result)){ ?>
           <tr>
-            <td><?= $v['codigo'] ?></td>
-            <td><?= $v['tipo'] ?></td>
-            <td><?= $v['modelo'] ?></td>
-            <td><?= $v['ano'] ?></td>
-            <td><?= $v['cor'] ?></td>
-            <td><?= $v['placa'] ?></td>
+            <td><?= e($v['codigo']) ?></td>
+            <td><?= e($v['tipo']) ?></td>
+            <td><?= e($v['modelo']) ?></td>
+            <td><?= e($v['ano']) ?></td>
+            <td><?= e($v['cor']) ?></td>
+            <td><?= e($v['placa']) ?></td>
             <td>
-              <a href="editar.php?id=<?= $v['codigo'] ?>" class="btn btn-warning btn-sm">
+              <a href="editar.php?id=<?= e($v['codigo']) ?>" class="btn btn-warning btn-sm">
                 ✏️
               </a>
-              <a href="?acao=excluir&id=<?= $v['codigo'] ?>" 
+              <a href="?acao=excluir&id=<?= e($v['codigo']) ?>" 
                  class="btn btn-danger btn-sm"
                  onclick="return confirm('Tem certeza que deseja excluir?')">
                 🗑️

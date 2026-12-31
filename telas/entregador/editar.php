@@ -140,13 +140,13 @@ $entregador = $dao->buscarPorId($id);
                 <h4 class="mb-5 text-left"><strong>Editar Entregador</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="nome" value="<?= $entregador['nome'] ?? '' ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="nome" value="<?= e($entregador['nome'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Nome: </label>
                 </div>
   
                 <!-- Password input -->
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="cpf" value="<?= $entregador['cpf'] ?? '' ?>" placeholder="000.000.000-00"
+                  <input type="text" id="form3Example4" class="form-control" name="cpf" value="<?= e($entregador['cpf'] ?? '') ?>" placeholder="000.000.000-00"
                   pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
                   title="Digite no formato: 000.000.000-00"
                   required/>
@@ -154,7 +154,7 @@ $entregador = $dao->buscarPorId($id);
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="cnh" value="<?= $entregador['cnh'] ?? '' ?>" placeholder="Somente números (11 dígitos)"
+                  <input type="text" id="form3Example4" class="form-control" name="cnh" value="<?= e($entregador['cnh'] ?? '') ?>" placeholder="Somente números (11 dígitos)"
                   inputmode="numeric"
                   pattern="\d{11}"
                   title="Digite apenas 11 números"

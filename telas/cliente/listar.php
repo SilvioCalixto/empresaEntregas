@@ -130,20 +130,20 @@ $result = $clienteDAO->listarComEndereco();
 
           <?php while($dados = mysqli_fetch_assoc($result)){ ?>
           <tr>
-            <td><?= $dados['codigo'] ?></td>
-            <td><?= $dados['nome'] ?></td>
-            <td><?= $dados['telefone'] ?></td>
+            <td><?= e($dados['codigo']) ?></td>
+            <td><?= e($dados['nome']) ?></td>
+            <td><?= e($dados['telefone']) ?></td>
 
             <td>
-              <?= $dados['logradouro'] ?>, <?= $dados['numero'] ?> - <?= $dados['bairro'] ?>
+              <?= e($dados['logradouro']) ?>, <?= e($dados['numero']) ?> - <?= e($dados['bairro']) ?>
             </td>
 
             <td>
-              <a href="editar.php?id=<?= $dados['codigo'] ?>" class="btn btn-warning btn-sm">
+              <a href="editar.php?id=<?= e($dados['codigo']) ?>" class="btn btn-warning btn-sm">
                 ✏️
               </a>
 
-              <a href="?acao=excluir&id=<?= $dados['codigo'] ?>" 
+              <a href="?acao=excluir&id=<?= e($dados['codigo']) ?>" 
                  class="btn btn-danger btn-sm"
                  onclick="return confirm('Tem certeza que deseja excluir?')">
                 🗑️

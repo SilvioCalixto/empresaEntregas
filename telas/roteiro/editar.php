@@ -151,13 +151,13 @@ $veiculos = mysqli_query($conn, "SELECT * FROM veiculo");
                 <h4 class="mb-5 text-left"><strong>Editar Rotas</strong></h4>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="regiao" value="<?= $roteiro['regiaoEntrega'] ?? '' ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="regiao" value="<?= e($roteiro['regiaoEntrega'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Região: </label>
                 </div>
   
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example4" class="form-control" name="dia" value="<?= $roteiro['diaEntrega'] ?? '' ?>"/>
+                  <input type="text" id="form3Example4" class="form-control" name="dia" value="<?= e($roteiro['diaEntrega'] ?? '') ?>"/>
                   <label class="form-label" for="form3Example4">Dia: </label>
                 </div>
                 <div class="form-outline mb-4">
@@ -166,9 +166,9 @@ $veiculos = mysqli_query($conn, "SELECT * FROM veiculo");
     <option disabled>Selecione um entregador</option>
 
     <?php while($e = mysqli_fetch_assoc($entregadores)){ ?>
-      <option value="<?= $e['codigo'] ?>"
+      <option value="<?= e($e['codigo']) ?>"
         <?= ($e['codigo'] == ($roteiro['codigoEntregador'] ?? 0)) ? 'selected' : '' ?>>
-        <?= $e['nome'] ?>
+        <?= e($e['nome']) ?>
       </option>
     <?php } ?>
 
@@ -181,9 +181,9 @@ $veiculos = mysqli_query($conn, "SELECT * FROM veiculo");
     <option disabled>Selecione um veículo</option>
 
     <?php while($v = mysqli_fetch_assoc($veiculos)){ ?>
-      <option value="<?= $v['codigo'] ?>"
+      <option value="<?= e($v['codigo']) ?>"
         <?= ($v['codigo'] == ($roteiro['codigoVeiculo'] ?? 0)) ? 'selected' : '' ?>>
-        <?= $v['modelo'] ?>
+        <?= e($v['modelo']) ?>
       </option>
     <?php } ?>
 

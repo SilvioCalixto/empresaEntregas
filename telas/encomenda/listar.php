@@ -139,23 +139,23 @@ $result = $dao->listar();
 
           <?php while($e = mysqli_fetch_assoc($result)){ ?>
           <tr>
-            <td><?= $e['codigo'] ?></td>
-            <td><?= $e['descricao'] ?></td>
-            <td><?= $e['peso'] ?></td>
-            <td><?= $e['valorDeclarado'] ?></td>
+            <td><?= e($e['codigo']) ?></td>
+            <td><?= e($e['descricao']) ?></td>
+            <td><?= e($e['peso']) ?></td>
+            <td><?= e($e['valorDeclarado']) ?></td>
 
-            <td><?= $e['cliente'] ?? '-' ?></td>
-            <td><?= $e['entregador'] ?? '-' ?></td>
-            <td><?= $e['veiculo'] ?? '-' ?></td>
-            <td><?= $e['regiaoEntrega'] ?? '-' ?></td>
-            <td><?= $e['diaEntrega'] ?? '-' ?></td>
+            <td><?= e($e['cliente'] ?? '-') ?></td>
+            <td><?= e($e['entregador'] ?? '-') ?></td>
+            <td><?= e($e['veiculo'] ?? '-') ?></td>
+            <td><?= e($e['regiaoEntrega'] ?? '-') ?></td>
+            <td><?= e($e['diaEntrega'] ?? '-') ?></td>
 
             <td>
-              <a href="editar.php?id=<?= $e['codigo'] ?>" class="btn btn-warning btn-sm">
+              <a href="editar.php?id=<?= e($e['codigo']) ?>" class="btn btn-warning btn-sm">
                 ✏️
               </a>
             
-              <a href="?acao=excluir&id=<?= $e['codigo'] ?>" 
+              <a href="?acao=excluir&id=<?= e($e['codigo']) ?>" 
                  class="btn btn-danger btn-sm"
                  onclick="return confirm('Tem certeza que deseja excluir?')">
                 🗑️

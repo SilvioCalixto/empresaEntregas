@@ -1,8 +1,10 @@
 # CargoTech — Sistema de Gerenciamento Logístico
 
+[![Tela de login do CargoTech, sistema de gerenciamento logístico que desenvolvi em PHP e MySQL](https://s0.wp.com/mshots/v1/https%3A%2F%2Fcargotech.is-great.org%2F?w=1280)](https://cargotech.is-great.org/)
+
 O CargoTech é um sistema web de gerenciamento logístico que desenvolvi em **PHP puro + MySQL**, como projeto próprio de estudo e portfólio. Ele nasceu como um CRUD acadêmico e, com o tempo, virou o projeto onde eu mais pratiquei levar uma aplicação a sério: depois da primeira versão funcionando, voltei a ele e fiz uma revisão completa de segurança e qualidade, organizada em 11 etapas — cada uma com seu commit, então dá para acompanhar essa evolução no histórico do Git.
 
-**Aplicação online:** https://cargotech.is-great.org/
+Quer ver funcionando? Deixei uma **demo online** do sistema: https://cargotech.is-great.org/ — é só cadastrar um usuário e entrar para navegar pelas telas de clientes, encomendas, entregadores, veículos e roteiros.
 
 ## O que o sistema faz
 

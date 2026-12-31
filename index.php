@@ -1,4 +1,8 @@
 <?php
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+]);
 session_start();
 
 require_once('DAO/UsuarioDAO.php');
@@ -21,6 +25,8 @@ if($_POST){
   );
 
   if($usuario){
+      session_regenerate_id(true);
+      $_SESSION['usuario_id'] = $usuario['codigo'] ?? null;
       $_SESSION['usuario'] = $usuario['nome'];
 
       header("Location:telas/institucional/menu.php");

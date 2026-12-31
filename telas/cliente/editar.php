@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../../includes/auth.php');
 require_once('../../DAO/ClienteDAO.php');
 require_once('../../DAO/conexao.php');
 

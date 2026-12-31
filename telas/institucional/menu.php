@@ -1,11 +1,5 @@
 <?php
-session_start();
-echo "Bem-vindo, " . $_SESSION['usuario'];
-if(!isset($_SESSION['usuario'])){
-    header("Location: ../../index.php");
-    exit;
-}
-
+require_once(__DIR__ . '/../../includes/auth.php');
 ?>
 <!doctype html>
 <html lang="pt-br">
@@ -153,6 +147,9 @@ footer{
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="../roteiro/listar.php">Roteiro</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="logout.php">Sair (<?= htmlspecialchars($_SESSION['usuario'] ?? '', ENT_QUOTES, 'UTF-8') ?>)</a>
                 </li>
               </ul>
             </div>

@@ -9,7 +9,7 @@ Sistema web para gerenciamento logístico, desenvolvido como projeto próprio de
 - CRUD completo de clientes, encomendas, entregadores, veículos e roteiros
 - Autenticação de usuários, com todas as telas internas protegidas e logout que destrói a sessão
 - Formulários com validações e interface responsiva
-- Acesso a dados com prepared statements (PDO), sem montar SQL com entrada do usuário
+- Acesso a dados com prepared statements (mysqli), sem montar SQL com entrada do usuário
 
 ## Tecnologias
 
